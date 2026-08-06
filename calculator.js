@@ -399,11 +399,12 @@ function buildFragmentTable(residues, N, fMin, fMax, massType, useB, useY, useA,
       const z = h.charge;
       const useAvg = (massType === "average" && z >= 2);
 
-      // N-terminal ions: defined for i = 1 … N (include full-length b/a/c)
+      // N-terminal ions: b1 to b(N-1); row N gets —
       if (h.side === "n") {
-        let neutral;
-        const prefMono = monoPrefix[i];
+        if (i === N) { html += `<td class="dash">—</td>`; return; }
+        const prefMono = monoPrefix[i];   // sum of first i residues
         const prefAvg  = avgPrefix[i];
+        let neutral;
         if (h.type === "b") {
           neutral = useAvg ? prefAvg : prefMono;
         } else if (h.type === "a") {
@@ -416,10 +417,11 @@ function buildFragmentTable(residues, N, fMin, fMax, massType, useB, useY, useA,
         return;
       }
 
-      // C-terminal ions: defined for i = 1 … N (include full-length y/z)
-      // y ion for row i uses suffix of length (N - i + 1) so that row 1 = yN … row N = y1
+      // C-terminal ions: y1 lives on row N-1; row N gets —
+      // Row i → suffix covers residues (i+1) to N → length = N - i
       if (h.side === "c") {
-        const suffLen = N - i + 1;
+        const suffLen = N - i;                          // row 1→N-1, row N→0
+        if (suffLen === 0) { html += `<td class="dash">—</td>`; return; }
         const sufMono = monoSuffix[suffLen];
         const sufAvg  = avgSuffix[suffLen];
         let neutral;
