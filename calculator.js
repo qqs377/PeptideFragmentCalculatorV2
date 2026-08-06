@@ -1,6 +1,6 @@
 /* ============================================================
    PEPTIDE FRAGMENT CALCULATOR
-   Mass Spectrometry — GitHub Pages
+   Mass Spectrometry
    ============================================================ */
 
 "use strict";
