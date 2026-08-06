@@ -399,9 +399,8 @@ function buildFragmentTable(residues, N, fMin, fMax, massType, useB, useY, useA,
       const z = h.charge;
       const useAvg = (massType === "average" && z >= 2);
 
-      // N-terminal ions: defined for i = 1 … N-1 (last is full peptide, skip)
+      // N-terminal ions: defined for i = 1 … N (include full-length b/a/c)
       if (h.side === "n") {
-        if (i === N) { html += `<td class="dash">—</td>`; return; }
         let neutral;
         const prefMono = monoPrefix[i];
         const prefAvg  = avgPrefix[i];
@@ -417,12 +416,10 @@ function buildFragmentTable(residues, N, fMin, fMax, massType, useB, useY, useA,
         return;
       }
 
-      // C-terminal ions: defined for i = 1 … N-1 (first row is incomplete, skip last)
-      // y ion for row i uses suffix of length (N - i)
-      // row 1 → suffix length N-1, row N → suffix length 0 (skip)
+      // C-terminal ions: defined for i = 1 … N (include full-length y/z)
+      // y ion for row i uses suffix of length (N - i + 1) so that row 1 = yN … row N = y1
       if (h.side === "c") {
-        const suffLen = N - i;
-        if (suffLen === 0) { html += `<td class="dash">—</td>`; return; }
+        const suffLen = N - i + 1;
         const sufMono = monoSuffix[suffLen];
         const sufAvg  = avgSuffix[suffLen];
         let neutral;
