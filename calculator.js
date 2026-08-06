@@ -1,6 +1,5 @@
 /* ============================================================
-   PEPTIDE FRAGMENT CALCULATOR
-   Mass Spectrometry
+   PEPTIDE FRAGMENT CALCULATOR for Mass Spectrometry
    ============================================================ */
 
 "use strict";
