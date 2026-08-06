@@ -417,13 +417,21 @@ function buildFragmentTable(residues, N, fMin, fMax, massType, useB, useY, useA,
         return;
       }
 
-      // C-terminal ions: y1 lives on row N-1; row N gets —
-      // Row i → suffix covers residues (i+1) to N → length = N - i
+      // C-terminal ions:
+      // Row i → y ion covers residues (i+1)→N → suffix length = N - i
+      // Row 1: suffLen = N-1 but this would be the near-full peptide y(N-1)... 
+      //   Per requested layout: row 1 (first AA) → — for y ions
+      //   Row N (last AA)  → y1 shown
       if (h.side === "c") {
-        const suffLen = N - i;                          // row 1→N-1, row N→0
-        if (suffLen === 0) { html += `<td class="dash">—</td>`; return; }
-        const sufMono = monoSuffix[suffLen];
-        const sufAvg  = avgSuffix[suffLen];
+        if (i === 1) { html += `<td class="dash">—</td>`; return; }  // no y for row 1
+        const suffLen = N - i;   // row 2 → N-2 ... row N → 0+1 = need i-based
+        // y-ion index = N - i + 1 residues from C-terminus starting AFTER position i-1
+        // We want: row 2 → y(N-1), row 3 → y(N-2), ... row N → y1
+        // suffix length for row i = N - i + 1... but row N must give y1 = 1 residue
+        // suffLen for row i = N - (i - 1) = N - i + 1
+        const sLen = N - i + 1;  // row 2→N-1 residues, row N→1 residue ✓
+        const sufMono = monoSuffix[sLen];
+        const sufAvg  = avgSuffix[sLen];
         let neutral;
         if (h.type === "y") {
           neutral = (useAvg ? sufAvg : sufMono) + (useAvg ? WATER_AVG : WATER_MONO);
