@@ -226,9 +226,9 @@ input[type="number"]:focus {
 
 .sequence-display {
   font-family: 'Courier New', monospace;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0px;
   color: var(--text);
   background: #f8faff;
   border: 1px solid var(--border);
@@ -236,6 +236,8 @@ input[type="number"]:focus {
   padding: 8px 14px;
   margin-bottom: 14px;
   word-break: break-all;
+  white-space: normal;
+  line-height: 1.6;
 }
 
 /* ============================================================
