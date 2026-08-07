@@ -255,7 +255,7 @@ function calculate() {
   const useZ = ionZ.checked;
 
   // ── Sequence display ──────────────────────────────────────
-  const seqStr = modResidues.map(r => r.label).join(" ");
+  const seqStr = modResidues.map(r => r.label).join("");
   precursorSeqEl.textContent = seqStr;
   fragmentSeqEl.textContent  = seqStr;
 
