@@ -50,7 +50,8 @@ const BUILTIN_MODS = [
   { name: "Phosphorylation of Y",      target: "Y",     mass: 79.9663  },
   { name: "Propionyl K",               target: "K",     mass: 56.0262  },
   { name: "Trimethylation of K",       target: "K",     mass: 42.0470  },
-  { name: "Trimethylation of R",       target: "R",     mass: 42.0470  }
+  { name: "Trimethylation of R",       target: "R",     mass: 42.0470  },
+  { name: "C-terminus OH to NH2",       target: "cterm", mass: -0.9840  }
 ];
 
 // All mods (built-in + user-added)
